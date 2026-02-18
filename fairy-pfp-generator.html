@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>✨ Fairy PFP Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0a1a;
+    --card: #16102e;
+    --accent: #c77dff;
+    --accent2: #7b2fff;
+    --gold: #ffd700;
+    --glow: 0 0 20px #c77dff88;
+    --text: #f0e6ff;
+    --muted: #8b7aa8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, #2a0a5e44 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, #0a1a4a44 0%, transparent 60%);
+  }
+
+  header {
+    text-align: center;
+    padding: 32px 20px 16px;
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 16px auto 0;
+    max-width: 400px;
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    background: linear-gradient(135deg, #ffd700, #c77dff, #7affff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 6px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .stars {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) var(--delay, 0s) infinite alternate;
+    opacity: 0.4;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.1; transform: scale(0.8); }
+    to { opacity: 0.9; transform: scale(1.2); }
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: white;
+    box-shadow: var(--glow);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.96);
+    box-shadow: 0 0 8px #c77dff66;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+
+  .btn-secondary:active {
+    background: var(--accent);
+    color: white;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #2a1d4a;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+
+  .card:active {
+    transform: scale(0.97);
+  }
+
+  .card canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    image-rendering: pixelated;
+  }
+
+  .card-footer {
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #2a1d4a;
+  }
+
+  .card-label {
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .dl-btn {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border: none;
+    color: white;
+    font-size: 0.6rem;
+    font-family: 'Cinzel Decorative', serif;
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: opacity 0.2s;
+  }
+
+  .dl-btn:active { opacity: 0.7; }
+
+  .badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #ffd70066;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.55rem;
+    font-family: 'Cinzel Decorative', serif;
+    padding: 2px 6px;
+    border-radius: 10px;
+    letter-spacing: 0.06em;
+    backdrop-filter: blur(4px);
+  }
+
+  .info-bar {
+    text-align: center;
+    padding: 10px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .sparkle-anim {
+    animation: sparkle 0.6s ease;
+  }
+
+  @keyframes sparkle {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.8) saturate(1.5); }
+    100% { filter: brightness(1); }
+  }
+
+  .generating-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0d0a1acc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    gap: 16px;
+    backdrop-filter: blur(8px);
+  }
+
+  .spinner {
+    width: 50px; height: 50px;
+    border: 3px solid #2a1d4a;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .gen-text {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div id="overlay" class="generating-overlay">
+  <div class="spinner"></div>
+  <div class="gen-text">Summoning Fairies...</div>
+</div>
+
+<header>
+  <h1>✨ Fairy PFP<br>Generator</h1>
+  <div class="subtitle">500×500 · Base App Ready · PFP Collection</div>
+</header>
+
+<main>
+  <div class="controls">
+    <button class="btn btn-primary" onclick="generateAll()">🔮 Regenerate All</button>
+    <button class="btn btn-secondary" onclick="downloadAll()">⬇ Download All</button>
+  </div>
+  <div class="info-bar">10 unique fairies · tap ⬇ to save as PNG</div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+// ── Star field ──────────────────────────────────────────────────────────────
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 80; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*4}s`;
+  starsEl.appendChild(s);
+}
+
+// ── Palette & config ────────────────────────────────────────────────────────
+const HATS = [
+  { name: 'Flower Crown',  draw: drawFlowerCrown },
+  { name: 'Witch Hat',     draw: drawWitchHat },
+  { name: 'Mushroom Cap',  draw: drawMushroomCap },
+  { name: 'Tiara',         draw: drawTiara },
+  { name: 'Leaf Cap',      draw: drawLeafCap },
+  { name: 'Star Beret',    draw: drawStarBeret },
+  { name: 'Moon Crown',    draw: drawMoonCrown },
+  { name: 'Acorn Hat',     draw: drawAcornHat },
+  { name: 'Rainbow Bow',   draw: drawRainbowBow },
+  { name: 'Crystal Crown', draw: drawCrystalCrown },
+];
+
+const GLASSES = [
+  { name: 'Round Gold',    draw: drawRoundGold },
+  { name: 'Heart Pink',    draw: drawHeartPink },
+  { name: 'Cat Eye',       draw: drawCatEye },
+  { name: 'Star Shades',   draw: drawStarShades },
+  { name: 'Tiny Oval',     draw: drawTinyOval },
+  { name: 'Bat Wing',      draw: drawBatWing },
+  { name: 'Hexagon',       draw: drawHexagon },
+  { name: 'Monocle',       draw: drawMonocle },
+  { name: 'Butterfly',     draw: drawButterfly },
+  { name: 'Diamond',       draw: drawDiamond },
+];
+
+const SKIN_TONES = ['#ffe0bd','#f1c27d','#e0ac69','#c68642','#d4a088','#b0c4a0','#c8d8ff','#ffd6e8'];
+const HAIR_COLORS = ['#7b2fff','#ff6bde','#00e5ff','#ffd700','#ff4f6e','#39ff14','#ffffff','#ff8c00'];
+const EYE_COLORS  = ['#7b2fff','#00cfff','#ff69b4','#39ff14','#ffa500','#00e5cc','#ff2244','#b8ff33'];
+const BG_PALETTES = [
+  ['#0d0a1a','#1a0533'],['#001a33','#002244'],['#1a0020','#330040'],
+  ['#001a1a','#003333'],['#1a1500','#332900'],['#00001a','#000033'],
+  ['#1a0010','#330020'],['#0a1a00','#142800'],['#1a0a00','#331500'],['#00101a','#002233'],
+];
+
+// ── Drawing helpers ─────────────────────────────────────────────────────────
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function irnd(a, b) { return Math.floor(rnd(a, b+1)); }
+
+function drawBaseFairy(ctx, W, H, seed) {
+  // reproducible-ish random via seed array
+  const R = seed;
+
+  // Background gradient
+  const bg = BG_PALETTES[R.bgIdx % BG_PALETTES.length];
+  const grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, W*0.7);
+  grad.addColorStop(0, bg[1]);
+  grad.addColorStop(1, bg[0]);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Sparkles in bg
+  ctx.save();
+  for (let i = 0; i < 30; i++) {
+    const sx = R.sparks[i*2] * W;
+    const sy = R.sparks[i*2+1] * H;
+    const sr = rndFromArr(R.sparkR, i) * 2 + 0.5;
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(255,255,255,${rndFromArr(R.sparkA, i)})`;
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Fairy wings
+  const cx = W/2, cy = H*0.52;
+  drawWings(ctx, cx, cy, R);
+
+  // Neck
+  const skinColor = R.skin;
+  ctx.fillStyle = skinColor;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + W*0.16, W*0.05, W*0.1, 0, 0, Math.PI*2);
+  ctx.fill();
+
+  // Face base
+  const faceR = W * 0.23;
+  ctx.save();
+  // Glow behind face
+  const faceGlow = ctx.createRadialGradient(cx, cy, 0, cx, cy, faceR*1.4);
+  faceGlow.addColorStop(0, `hsla(${R.glowH},80%,65%,0.33)`);
+  faceGlow.addColorStop(1, 'transparent');
+  ctx.fillStyle = faceGlow;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, faceR*1.4, faceR*1.4, 0, 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+
+  // Face shape
+  ctx.save();
+  ctx.fillStyle = skinColor;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, faceR, faceR * 1.1, 0, 0, Math.PI*2);
+  ctx.fill();
+  // Soft cheek blush
+  ctx.fillStyle = `rgba(255,150,150,0.18)`;
+  ctx.beginPath(); ctx.ellipse(cx - faceR*0.5, cy + faceR*0.2, faceR*0.28, faceR*0.18, 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx + faceR*0.5, cy + faceR*0.2, faceR*0.28, faceR*0.18, 0, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+
+  // Hair (back layer)
+  drawHair(ctx, cx, cy, faceR, R, 'back');
+
+  // Ears
+  ctx.fillStyle = skinColor;
+  // pointy elf ears
+  ctx.save();
+  ctx.translate(cx - faceR*0.92, cy - faceR*0.1);
+  ctx.rotate(-0.4);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(-W*0.05, -W*0.12);
+  ctx.lineTo(-W*0.02, W*0.04);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(cx + faceR*0.92, cy - faceR*0.1);
+  ctx.rotate(0.4);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(W*0.05, -W*0.12);
+  ctx.lineTo(W*0.02, W*0.04);
+  ctx.fill();
+  ctx.restore();
+
+  // Eyes
+  const eyeY = cy - faceR * 0.05;
+  const eyeSpacing = faceR * 0.46;
+  drawEyes(ctx, cx - eyeSpacing, eyeY, faceR, R);
+  drawEyes(ctx, cx + eyeSpacing, eyeY, faceR, R);
+
+  // Nose
+  ctx.strokeStyle = `rgba(0,0,0,0.15)`;
+  ctx.lineWidth = 1.5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx - W*0.02, cy + faceR*0.2);
+  ctx.quadraticCurveTo(cx - W*0.04, cy + faceR*0.32, cx, cy + faceR*0.3);
+  ctx.quadraticCurveTo(cx + W*0.04, cy + faceR*0.32, cx + W*0.02, cy + faceR*0.2);
+  ctx.stroke();
+
+  // Lips
+  ctx.fillStyle = R.lipColor;
+  ctx.beginPath();
+  // upper lip
+  ctx.moveTo(cx - faceR*0.22, cy + faceR*0.52);
+  ctx.quadraticCurveTo(cx - faceR*0.1, cy + faceR*0.45, cx, cy + faceR*0.49);
+  ctx.quadraticCurveTo(cx + faceR*0.1, cy + faceR*0.45, cx + faceR*0.22, cy + faceR*0.52);
+  ctx.quadraticCurveTo(cx, cy + faceR*0.58, cx - faceR*0.22, cy + faceR*0.52);
+  ctx.fill();
+  // lower lip
+  ctx.beginPath();
+  ctx.moveTo(cx - faceR*0.22, cy + faceR*0.52);
+  ctx.quadraticCurveTo(cx, cy + faceR*0.74, cx + faceR*0.22, cy + faceR*0.52);
+  ctx.quadraticCurveTo(cx, cy + faceR*0.68, cx - faceR*0.22, cy + faceR*0.52);
+  ctx.fill();
+
+  // Hair front layer
+  drawHair(ctx, cx, cy, faceR, R, 'front');
+
+  return { cx, cy, faceR, eyeY, eyeSpacing };
+}
+
+function rndFromArr(arr, i) { return arr[i % arr.length]; }
+
+function drawWings(ctx, cx, cy, R) {
+  const W = ctx.canvas.width;
+  const wc = R.glowH;
+  ctx.save();
+  ctx.globalAlpha = 0.55;
+
+  // Upper wings
+  const wingGrad = ctx.createLinearGradient(cx-W*0.4, cy-W*0.2, cx, cy);
+  wingGrad.addColorStop(0, `hsla(${wc},80%,65%,0.53)`);
+  wingGrad.addColorStop(1, `hsla(${wc},80%,65%,0.13)`);
+
+  ctx.fillStyle = wingGrad;
+  ctx.strokeStyle = `hsla(${wc},80%,65%,0.67)`;
+  ctx.lineWidth = 1.5;
+
+  // left upper
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.bezierCurveTo(cx - W*0.1, cy - W*0.08, cx - W*0.38, cy - W*0.22, cx - W*0.32, cy + W*0.06);
+  ctx.bezierCurveTo(cx - W*0.25, cy + W*0.08, cx - W*0.1, cy + W*0.02, cx, cy);
+  ctx.fill(); ctx.stroke();
+
+  // right upper
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.bezierCurveTo(cx + W*0.1, cy - W*0.08, cx + W*0.38, cy - W*0.22, cx + W*0.32, cy + W*0.06);
+  ctx.bezierCurveTo(cx + W*0.25, cy + W*0.08, cx + W*0.1, cy + W*0.02, cx, cy);
+  ctx.fill(); ctx.stroke();
+
+  // left lower (smaller)
+  ctx.globalAlpha = 0.35;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy + W*0.04);
+  ctx.bezierCurveTo(cx - W*0.08, cy + W*0.06, cx - W*0.22, cy + W*0.2, cx - W*0.14, cy + W*0.3);
+  ctx.bezierCurveTo(cx - W*0.06, cy + W*0.28, cx - W*0.02, cy + W*0.14, cx, cy + W*0.04);
+  ctx.fill(); ctx.stroke();
+
+  // right lower
+  ctx.beginPath();
+  ctx.moveTo(cx, cy + W*0.04);
+  ctx.bezierCurveTo(cx + W*0.08, cy + W*0.06, cx + W*0.22, cy + W*0.2, cx + W*0.14, cy + W*0.3);
+  ctx.bezierCurveTo(cx + W*0.06, cy + W*0.28, cx + W*0.02, cy + W*0.14, cx, cy + W*0.04);
+  ctx.fill(); ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawHair(ctx, cx, cy, faceR, R, layer) {
+  const hairColor = R.hairColor;
+  ctx.fillStyle = hairColor;
+  ctx.strokeStyle = hairColor;
+
+  if (layer === 'back') {
+    // Hair behind head
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - faceR*0.3, faceR*1.05, faceR*0.9, 0, Math.PI, 2*Math.PI);
+    ctx.fill();
+
+    // Long flowing strands
+    ctx.lineWidth = faceR*0.12;
+    ctx.lineCap = 'round';
+    for (let i = -1; i <= 1; i += 0.5) {
+      ctx.beginPath();
+      ctx.moveTo(cx + i * faceR * 0.7, cy + faceR * 0.6);
+      ctx.bezierCurveTo(
+        cx + i * faceR * 0.9 + R.hairWave * 20, cy + faceR * 1.1,
+        cx + i * faceR * 1.0, cy + faceR * 1.6,
+        cx + i * faceR * 0.8 - R.hairWave * 15, cy + faceR * 2.0
+      );
+      ctx.stroke();
+    }
+  } else {
+    // Front hair strands / bangs
+    ctx.lineWidth = faceR*0.1;
+    ctx.beginPath();
+    ctx.moveTo(cx - faceR*0.7, cy - faceR*0.8);
+    ctx.quadraticCurveTo(cx - faceR*0.4, cy - faceR*1.0, cx - faceR*0.1, cy - faceR*0.85);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx + faceR*0.7, cy - faceR*0.8);
+    ctx.quadraticCurveTo(cx + faceR*0.4, cy - faceR*1.0, cx + faceR*0.1, cy - faceR*0.85);
+    ctx.stroke();
+  }
+}
+
+function drawEyes(ctx, ex, ey, faceR, R) {
+  const er = faceR * 0.16;
+  // white
+  ctx.fillStyle = 'white';
+  ctx.beginPath();
+  ctx.ellipse(ex, ey, er*1.1, er*0.85, 0, 0, Math.PI*2);
+  ctx.fill();
+  // iris
+  ctx.fillStyle = R.eyeColor;
+  ctx.beginPath();
+  ctx.arc(ex, ey, er*0.72, 0, Math.PI*2);
+  ctx.fill();
+  // pupil
+  ctx.fillStyle = '#111';
+  ctx.beginPath();
+  ctx.arc(ex, ey, er*0.35, 0, Math.PI*2);
+  ctx.fill();
+  // sparkle
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.beginPath();
+  ctx.arc(ex + er*0.2, ey - er*0.2, er*0.18, 0, Math.PI*2);
+  ctx.fill();
+  // lash line
+  ctx.strokeStyle = '#1a0033';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(ex - er*1.1, ey - er*0.1);
+  ctx.quadraticCurveTo(ex, ey - er*1.0, ex + er*1.1, ey - er*0.1);
+  ctx.stroke();
+  // lashes
+  ctx.lineWidth = 1.5;
+  for (let a = -0.6; a <= 0.6; a += 0.3) {
+    ctx.beginPath();
+    const lx = ex + Math.sin(a) * er*1.1;
+    const ly = ey - Math.cos(a) * er*0.9;
+    ctx.moveTo(lx, ly);
+    ctx.lineTo(lx + Math.sin(a)*er*0.4, ly - Math.cos(a)*er*0.4);
+    ctx.stroke();
+  }
+}
+
+// ── HAT DRAWERS ─────────────────────────────────────────────────────────────
+function drawFlowerCrown(ctx, cx, hatY, faceR, R) {
+  const colors = ['#ff6bde','#ffd700','#ff4f6e','#7b2fff','#39ff14','#00e5ff'];
+  for (let i = -2; i <= 2; i++) {
+    const x = cx + i * faceR * 0.42;
+    const y = hatY + Math.abs(i) * faceR * 0.1;
+    const c = colors[(i+3) % colors.length];
+    // petals
+    for (let a = 0; a < Math.PI*2; a += Math.PI/3) {
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.ellipse(x + Math.cos(a)*faceR*0.1, y + Math.sin(a)*faceR*0.1, faceR*0.09, faceR*0.06, a, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#ffd700';
+    ctx.beginPath(); ctx.arc(x, y, faceR*0.07, 0, Math.PI*2); ctx.fill();
+  }
+  // vine
+  ctx.strokeStyle = '#39a832';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - faceR*1.0, hatY + faceR*0.1);
+  ctx.quadraticCurveTo(cx, hatY - faceR*0.12, cx + faceR*1.0, hatY + faceR*0.1);
+  ctx.stroke();
+}
+
+function drawWitchHat(ctx, cx, hatY, faceR, R) {
+  const col = R.glowColor;
+  // brim
+  ctx.fillStyle = '#1a0033';
+  ctx.beginPath();
+  ctx.ellipse(cx, hatY, faceR*1.1, faceR*0.2, 0, 0, Math.PI*2);
+  ctx.fill();
+  // cone
+  ctx.fillStyle = '#1a0033';
+  ctx.beginPath();
+  ctx.moveTo(cx - faceR*0.8, hatY);
+  ctx.lineTo(cx, hatY - faceR*1.6);
+  ctx.lineTo(cx + faceR*0.8, hatY);
+  ctx.fill();
+  // band
+  ctx.fillStyle = col;
+  ctx.fillRect(cx - faceR*0.8, hatY - faceR*0.32, faceR*1.6, faceR*0.16);
+  // star on band
+  drawStar5(ctx, cx, hatY - faceR*0.24, faceR*0.09, '#ffd700');
+  // tip curl
+  ctx.strokeStyle = col;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, hatY - faceR*1.6, faceR*0.08, 0, Math.PI*1.8);
+  ctx.stroke();
+}
+
+function drawMushroomCap(ctx, cx, hatY, faceR, R) {
+  // stalk
+  ctx.fillStyle = '#f5deb3';
+  ctx.beginPath();
+  ctx.ellipse(cx, hatY + faceR*0.05, faceR*0.35, faceR*0.22, 0, 0, Math.PI*2);
+  ctx.fill();
+  // cap
+  ctx.fillStyle = '#cc2200';
+  ctx.beginPath();
+  ctx.ellipse(cx, hatY - faceR*0.4, faceR*1.0, faceR*0.65, 0, Math.PI, 2*Math.PI);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(cx, hatY - faceR*0.4, faceR*1.0, faceR*0.25, 0, 0, Math.PI*2);
+  ctx.fill();
+  // spots
+  ctx.fillStyle = 'white';
+  const spots = [[0,0.2],[0.4,-0.1],[-0.4,-0.15],[0.15,-0.35],[-0.2,-0.3]];
+  spots.forEach(([dx,dy]) => {
+    ctx.beginPath();
+    ctx.arc(cx+dx*faceR, hatY-faceR*0.4+dy*faceR, faceR*0.1, 0, Math.PI*2);
+    ctx.fill();
+  });
+}
+
+function drawTiara(ctx, cx, hatY, faceR, R) {
+  ctx.strokeStyle = '#ffd700';
+  ctx.fillStyle = '#ffd70066';
+  ctx.lineWidth = 3;
+  // arc base
+  ctx.beginPath();
+  ctx.arc(cx, hatY + faceR*1.5, faceR*1.65, Math.PI*1.1, Math.PI*1.9);
+  ctx.stroke();
+  // jewel peaks
+  const peaks = [-0.4, -0.2, 0, 0.2, 0.4];
+  const heights = [0.6, 0.8, 1.1, 0.8, 0.6];
+  peaks.forEach((dx, i) => {
+    const px = cx + dx * faceR * 1.2;
+    const py = hatY - heights[i] * faceR * 0.4;
+    ctx.strokeStyle = '#ffd700';
+    ctx.beginPath(); ctx.moveTo(px, hatY); ctx.lineTo(px, py); ctx.stroke();
+    // gem
+    const gemColors = ['#ff4f6e','#c77dff','#00e5ff','#ff6bde','#39ff14'];
+    ctx.fillStyle = gemColors[i];
+    ctx.beginPath(); ctx.arc(px, py, faceR*0.08, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#ffd700'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(px, py, faceR*0.08, 0, Math.PI*2); ctx.stroke();
+  });
+}
+
+function drawLeafCap(ctx, cx, hatY, faceR, R) {
+  const greens = ['#2d8c2d','#39a832','#5cb85c','#1a6b1a'];
+  // main cap from overlapping leaves
+  for (let i = 0; i < 5; i++) {
+    const angle = -Math.PI*0.5 + (i-2)*0.3;
+    ctx.save();
+    ctx.translate(cx, hatY - faceR*0.3);
+    ctx.rotate(angle);
+    ctx.fillStyle = greens[i % greens.length];
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(-faceR*0.3, -faceR*0.5, -faceR*0.1, -faceR*1.0, 0, -faceR*1.1);
+    ctx.bezierCurveTo(faceR*0.1, -faceR*1.0, faceR*0.3, -faceR*0.5, 0, 0);
+    ctx.fill();
+    // vein
+    ctx.strokeStyle = greens[0];
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -faceR*1.1);
+    ctx.stroke();
+    ctx.restore();
+  }
+  // dewdrop
+  ctx.fillStyle = 'rgba(180,230,255,0.75)';
+  ctx.beginPath();
+  ctx.arc(cx + faceR*0.3, hatY - faceR*0.6, faceR*0.07, 0, Math.PI*2);
+  ctx.fill();
+}
+
+function drawStarBeret(ctx, cx, hatY, faceR, R) {
+  const col = R.glowColor;
+  // beret body
+  ctx.fillStyle = col;
+  ctx.beginPath();
+  ctx.ellipse(cx + faceR*0.15, hatY - faceR*0.3, faceR*0.85, faceR*0.5, -0.2, 0, Math.PI*2);
+  ctx.fill();
+  // band
+  ctx.fillStyle = '#000022';
+  ctx.beginPath();
+  ctx.ellipse(cx, hatY, faceR*0.85, faceR*0.15, 0, 0, Math.PI*2);
+  ctx.fill();
+  // star on top
+  drawStar5(ctx, cx + faceR*0.1, hatY - faceR*0.55, faceR*0.18, '#ffd700');
+}
+
+function drawMoonCrown(ctx, cx, hatY, faceR, R) {
+  // crescent base
+  ctx.fillStyle = '#ffd700';
+  ctx.beginPath();
+  ctx.arc(cx, hatY - faceR*0.2, faceR*0.5, Math.PI, 2*Math.PI);
+  ctx.fill();
+  ctx.fillStyle = BG_PALETTES[R.bgIdx % BG_PALETTES.length][1];
+  ctx.beginPath();
+  ctx.arc(cx + faceR*0.2, hatY - faceR*0.3, faceR*0.38, Math.PI, 2*Math.PI);
+  ctx.fill();
+  // stars around crown
+  [[-.5,-.55],[.6,-.6],[0,-.85],[-0.3,-0.75],[0.35,-0.72]].forEach(([dx,dy]) => {
+    drawStar5(ctx, cx+dx*faceR, hatY+dy*faceR, faceR*0.07, '#ffd700');
+  });
+}
+
+function drawAcornHat(ctx, cx, hatY, faceR, R) {
+  // cap top (rough texture)
+  ctx.fillStyle = '#8b5e3c';
+  ctx.beginPath();
+  ctx.ellipse(cx, hatY - faceR*0.5, faceR*0.7, faceR*0.35, 0, 0, Math.PI*2);
+  ctx.fill();
+  for (let i = -5; i <= 5; i++) {
+    ctx.fillStyle = i%2===0?'#7a4f2c':'#9b6e4c';
+    ctx.beginPath();
+    ctx.arc(cx + i*faceR*0.12, hatY - faceR*0.5 + Math.random()*faceR*0.1, faceR*0.08, 0, Math.PI*2);
+    ctx.fill();
+  }
+  // nut body
+  ctx.fillStyle = '#c68642';
+  ctx.beginPath();
+  ctx.ellipse(cx, hatY - faceR*0.1, faceR*0.45, faceR*0.55, 0, 0, Math.PI*2);
+  ctx.fill();
+  // line detail
+  ctx.strokeStyle = '#a0692e';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cx, hatY - faceR*0.65);
+  ctx.lineTo(cx, hatY + faceR*0.4);
+  ctx.stroke();
+  // stem
+  ctx.strokeStyle = '#5c3a1a';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx, hatY - faceR*0.82);
+  ctx.quadraticCurveTo(cx + faceR*0.2, hatY - faceR*1.1, cx + faceR*0.1, hatY - faceR*1.25);
+  ctx.stroke();
+}
+
+function drawRainbowBow(ctx, cx, hatY, faceR, R) {
+  const colors7 = ['#ff0000','#ff7700','#ffff00','#00cc00','#0055ff','#8800ff','#ff00ff'];
+  // two bow loops
+  colors7.forEach((c, i) => {
+    const t = i / 6;
+    const r = faceR*(0.55 - i*0.04);
+    ctx.strokeStyle = c;
+    ctx.lineWidth = faceR*0.065;
+    ctx.lineCap = 'round';
+    // left loop
+    ctx.beginPath();
+    ctx.arc(cx - faceR*(0.35+t*0.05), hatY - faceR*0.3, r*0.7, Math.PI*0.1, Math.PI*1.3);
+    ctx.stroke();
+    // right loop
+    ctx.beginPath();
+    ctx.arc(cx + faceR*(0.35+t*0.05), hatY - faceR*0.3, r*0.7, Math.PI*-0.3, Math.PI*0.9);
+    ctx.stroke();
+  });
+  // center knot
+  ctx.fillStyle = '#ffd700';
+  ctx.beginPath();
+  ctx.arc(cx, hatY - faceR*0.3, faceR*0.12, 0, Math.PI*2);
+  ctx.fill();
+  // tails
+  ctx.strokeStyle = '#ff00ff';
+  ctx.lineWidth = faceR*0.06;
+  ctx.beginPath();
+  ctx.moveTo(cx - faceR*0.1, hatY - faceR*0.25);
+  ctx.quadraticCurveTo(cx - faceR*0.4, hatY, cx - faceR*0.25, hatY + faceR*0.2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx + faceR*0.1, hatY - faceR*0.25);
+  ctx.quadraticCurveTo(cx + faceR*0.4, hatY, cx + faceR*0.25, hatY + faceR*0.2);
+  ctx.stroke();
+}
+
+function drawCrystalCrown(ctx, cx, hatY, faceR, R) {
+  const crystalColors = ['#00e5ff88','#c77dff88','#ffd70088','#ff6bde88','#39ff1488'];
+  // spikes
+  const spikes = [0, -0.3, 0.3, -0.55, 0.55];
+  const spikeH = [1.0, 0.75, 0.75, 0.55, 0.55];
+  spikes.forEach((dx, i) => {
+    ctx.fillStyle = crystalColors[i % crystalColors.length];
+    ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+    ctx.lineWidth = 1.5;
+    const bx = cx + dx * faceR;
+    const by = hatY;
+    const th = spikeH[i] * faceR * 0.9;
+    ctx.beginPath();
+    ctx.moveTo(bx - faceR*0.12, by);
+    ctx.lineTo(bx, by - th);
+    ctx.lineTo(bx + faceR*0.12, by);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    // inner shine
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(bx - faceR*0.04, by - th*0.1);
+    ctx.lineTo(bx, by - th*0.85);
+    ctx.stroke();
+  });
+  // base band
+  ctx.fillStyle = 'rgba(255,255,255,0.15)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+  ctx.lineWidth = 2;
+  // Manually drawn rounded rect for broad browser/WebView compatibility
+  (function(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h);
+    ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  })(cx - faceR*0.85, hatY - faceR*0.16, faceR*1.7, faceR*0.16, 4);
+  ctx.fill(); ctx.stroke();
+}
+
+// ── GLASSES DRAWERS ──────────────────────────────────────────────────────────
+function drawRoundGold(ctx, cx, ey, faceR) {
+  const r = faceR * 0.17;
+  const gap = faceR * 0.46;
+  ctx.strokeStyle = '#ffd700';
+  ctx.lineWidth = 2.5;
+  ctx.fillStyle = 'rgba(255,215,0,0.08)';
+  [[cx-gap, ey],[cx+gap, ey]].forEach(([x,y]) => {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+  });
+  ctx.beginPath(); ctx.moveTo(cx-gap+r, ey); ctx.lineTo(cx+gap-r, ey); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-gap-r, ey); ctx.lineTo(cx - faceR*1.1, ey-faceR*0.05); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+gap+r, ey); ctx.lineTo(cx + faceR*1.1, ey-faceR*0.05); ctx.stroke();
+}
+
+function drawHeartPink(ctx, cx, ey, faceR) {
+  const gap = faceR * 0.46;
+  ctx.fillStyle = 'rgba(255,105,180,0.25)';
+  ctx.strokeStyle = '#ff69b4';
+  ctx.lineWidth = 2.5;
+  [[cx-gap, ey],[cx+gap, ey]].forEach(([x,y]) => {
+    drawHeart(ctx, x, y - faceR*0.04, faceR*0.17);
+    ctx.fill(); ctx.stroke();
+  });
+  ctx.strokeStyle = '#ff69b4'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx-gap+faceR*0.14, ey-faceR*0.04); ctx.lineTo(cx+gap-faceR*0.14, ey-faceR*0.04); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-gap-faceR*0.14, ey-faceR*0.04); ctx.lineTo(cx-faceR*1.1, ey-faceR*0.07); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+gap+faceR*0.14, ey-faceR*0.04); ctx.lineTo(cx+faceR*1.1, ey-faceR*0.07); ctx.stroke();
+}
+
+function drawHeart(ctx, x, y, r) {
+  ctx.beginPath();
+  ctx.moveTo(x, y + r*0.6);
+  ctx.bezierCurveTo(x - r*1.2, y - r*0.6, x - r*1.5, y + r*0.8, x, y + r*1.5);
+  ctx.bezierCurveTo(x + r*1.5, y + r*0.8, x + r*1.2, y - r*0.6, x, y + r*0.6);
+  ctx.closePath();
+}
+
+function drawCatEye(ctx, cx, ey, faceR) {
+  const gap = faceR*0.46;
+  ctx.fillStyle = 'rgba(200,0,200,0.15)';
+  ctx.strokeStyle = '#cc00cc';
+  ctx.lineWidth = 2.5;
+  // Left eye: flick goes to upper-left
+  ctx.beginPath();
+  ctx.moveTo(cx-gap-faceR*0.2, ey+faceR*0.1);
+  ctx.lineTo(cx-gap-faceR*0.2, ey-faceR*0.1);
+  ctx.lineTo(cx-gap+faceR*0.0, ey-faceR*0.18);
+  ctx.lineTo(cx-gap-faceR*0.05, ey-faceR*0.32); // flick up-left
+  ctx.lineTo(cx-gap+faceR*0.2, ey+faceR*0.08);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  // Right eye: flick goes to upper-right (mirror)
+  ctx.beginPath();
+  ctx.moveTo(cx+gap+faceR*0.2, ey+faceR*0.1);
+  ctx.lineTo(cx+gap+faceR*0.2, ey-faceR*0.1);
+  ctx.lineTo(cx+gap-faceR*0.0, ey-faceR*0.18);
+  ctx.lineTo(cx+gap+faceR*0.05, ey-faceR*0.32); // flick up-right
+  ctx.lineTo(cx+gap-faceR*0.2, ey+faceR*0.08);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  // Bridge + arms
+  ctx.strokeStyle = '#cc00cc'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx-gap+faceR*0.2,ey); ctx.lineTo(cx+gap-faceR*0.2,ey); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-gap-faceR*0.2,ey); ctx.lineTo(cx-faceR*1.1,ey-faceR*0.05); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+gap+faceR*0.2,ey); ctx.lineTo(cx+faceR*1.1,ey-faceR*0.05); ctx.stroke();
+}
+
+function drawStarShades(ctx, cx, ey, faceR) {
+  const gap = faceR*0.46;
+  [[cx-gap,ey],[cx+gap,ey]].forEach(([x,y]) => {
+    ctx.fillStyle = 'rgba(255,215,0,0.3)';
+    ctx.strokeStyle = '#ffd700';
+    ctx.lineWidth = 2;
+    drawStar5outline(ctx, x, y, faceR*0.19);
+    ctx.fill(); ctx.stroke();
+  });
+  ctx.strokeStyle = '#ffd700'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx-gap+faceR*0.19,ey); ctx.lineTo(cx+gap-faceR*0.19,ey); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-gap-faceR*0.19,ey); ctx.lineTo(cx-faceR*1.1,ey-faceR*0.05); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+gap+faceR*0.19,ey); ctx.lineTo(cx+faceR*1.1,ey-faceR*0.05); ctx.stroke();
+}
+
+function drawTinyOval(ctx, cx, ey, faceR) {
+  const gap = faceR*0.46;
+  ctx.strokeStyle = '#aaa';
+  ctx.lineWidth = 2;
+  ctx.fillStyle = 'rgba(180,220,255,0.18)';
+  [[cx-gap,ey],[cx+gap,ey]].forEach(([x,y]) => {
+    ctx.beginPath(); ctx.ellipse(x, y, faceR*0.13, faceR*0.09, 0, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+  });
+  ctx.beginPath(); ctx.moveTo(cx-gap+faceR*0.13,ey); ctx.lineTo(cx+gap-faceR*0.13,ey); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-gap-faceR*0.13,ey); ctx.lineTo(cx-faceR*1.1,ey-faceR*0.04); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+gap+faceR*0.13,ey); ctx.lineTo(cx+faceR*1.1,ey-faceR*0.04); ctx.stroke();
+}
+
+function drawBatWing(ctx, cx, ey, faceR) {
+  const gap = faceR*0.46;
+  ctx.fillStyle = 'rgba(80,0,80,0.4)';
+  ctx.strokeStyle = '#660066';
+  ctx.lineWidth = 2;
+  [[cx-gap,ey,1],[cx+gap,ey,-1]].forEach(([x,y,dir]) => {
+    ctx.beginPath();
+    ctx.moveTo(x-faceR*0.2*dir, y+faceR*0.12);
+    ctx.bezierCurveTo(x-faceR*0.3*dir, y-faceR*0.35, x+faceR*0.05*dir, y-faceR*0.3, x, y-faceR*0.1);
+    ctx.bezierCurveTo(x+faceR*0.05*dir, y-faceR*0.3, x+faceR*0.25*dir, y-faceR*0.25, x+faceR*0.22*dir, y+faceR*0.12);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  });
+  ctx.strokeStyle = '#660066'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx-gap+faceR*0.22,ey+faceR*0.02); ctx.lineTo(cx+gap-faceR*0.22,ey+faceR*0.02); ctx.stroke();
+}
+
+function drawHexagon(ctx, cx, ey, faceR) {
+  const gap = faceR*0.46;
+  ctx.strokeStyle = '#00e5ff';
+  ctx.lineWidth = 2.5;
+  ctx.fillStyle = 'rgba(0,229,255,0.1)';
+  [[cx-gap,ey],[cx+gap,ey]].forEach(([x,y]) => {
+    ctx.beginPath();
+    for(let i=0;i<6;i++){
+      const a = Math.PI/6 + i*Math.PI/3;
+      const px = x + Math.cos(a)*faceR*0.19;
+      const py = y + Math.sin(a)*faceR*0.19;
+      i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+    }
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  });
+  ctx.beginPath(); ctx.moveTo(cx-gap+faceR*0.19,ey); ctx.lineTo(cx+gap-faceR*0.19,ey); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-gap-faceR*0.19,ey); ctx.lineTo(cx-faceR*1.1,ey-faceR*0.04); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+gap+faceR*0.19,ey); ctx.lineTo(cx+faceR*1.1,ey-faceR*0.04); ctx.stroke();
+}
+
+function drawMonocle(ctx, cx, ey, faceR) {
+  const x = cx + faceR*0.46;
+  ctx.strokeStyle = '#ffd700';
+  ctx.lineWidth = 3;
+  ctx.fillStyle = 'rgba(255,215,0,0.1)';
+  ctx.beginPath(); ctx.arc(x, ey, faceR*0.2, 0, Math.PI*2);
+  ctx.fill(); ctx.stroke();
+  // chain
+  ctx.strokeStyle = '#ffd70088'; ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(x, ey+faceR*0.2);
+  ctx.quadraticCurveTo(cx+faceR*0.7, ey+faceR*0.5, cx+faceR*0.55, ey+faceR*0.65);
+  ctx.stroke();
+  // to ear
+  ctx.strokeStyle = '#ffd700'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(x+faceR*0.2, ey); ctx.lineTo(cx+faceR*1.1, ey-faceR*0.05); ctx.stroke();
+}
+
+function drawButterfly(ctx, cx, ey, faceR) {
+  const gap = faceR*0.46;
+  const bColors = ['#ff6bde','#7b2fff'];
+  [[cx-gap,ey],[cx+gap,ey]].forEach(([x,y],i) => {
+    ctx.fillStyle = bColors[i]+'66';
+    ctx.strokeStyle = bColors[i];
+    ctx.lineWidth = 2;
+    // top wing of frame
+    ctx.beginPath();
+    ctx.moveTo(x-faceR*0.22, y);
+    ctx.bezierCurveTo(x-faceR*0.28, y-faceR*0.35, x+faceR*0.0, y-faceR*0.35, x+faceR*0.0, y);
+    ctx.bezierCurveTo(x-faceR*0.05, y-faceR*0.3, x+faceR*0.22, y-faceR*0.3, x+faceR*0.22, y);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // bottom wing of frame
+    ctx.beginPath();
+    ctx.moveTo(x-faceR*0.22, y);
+    ctx.bezierCurveTo(x-faceR*0.28, y+faceR*0.22, x+faceR*0.0, y+faceR*0.2, x+faceR*0.0, y);
+    ctx.bezierCurveTo(x-faceR*0.05, y+faceR*0.18, x+faceR*0.22, y+faceR*0.2, x+faceR*0.22, y);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  });
+  ctx.strokeStyle = '#ff6bde'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx-gap+faceR*0.22,ey); ctx.lineTo(cx+gap-faceR*0.22,ey); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-gap-faceR*0.22,ey); ctx.lineTo(cx-faceR*1.1,ey-faceR*0.04); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+gap+faceR*0.22,ey); ctx.lineTo(cx+faceR*1.1,ey-faceR*0.04); ctx.stroke();
+}
+
+function drawDiamond(ctx, cx, ey, faceR) {
+  const gap = faceR*0.46;
+  ctx.strokeStyle = '#7affff';
+  ctx.lineWidth = 2.5;
+  ctx.fillStyle = 'rgba(122,255,255,0.12)';
+  [[cx-gap,ey],[cx+gap,ey]].forEach(([x,y]) => {
+    ctx.beginPath();
+    ctx.moveTo(x, y-faceR*0.2);
+    ctx.lineTo(x+faceR*0.18, y);
+    ctx.lineTo(x, y+faceR*0.15);
+    ctx.lineTo(x-faceR*0.18, y);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    // inner shine
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x-faceR*0.07,y-faceR*0.1); ctx.lineTo(x,y-faceR*0.2); ctx.stroke();
+    ctx.strokeStyle = '#7affff'; ctx.lineWidth = 2.5;
+  });
+  ctx.strokeStyle = '#7affff'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx-gap+faceR*0.18,ey); ctx.lineTo(cx+gap-faceR*0.18,ey); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-gap-faceR*0.18,ey); ctx.lineTo(cx-faceR*1.1,ey-faceR*0.04); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+gap+faceR*0.18,ey); ctx.lineTo(cx+faceR*1.1,ey-faceR*0.04); ctx.stroke();
+}
+
+// ── Util ────────────────────────────────────────────────────────────────────
+function drawStar5(ctx, x, y, r, color) {
+  ctx.fillStyle = color;
+  drawStar5outline(ctx, x, y, r);
+  ctx.fill();
+}
+
+function drawStar5outline(ctx, x, y, r) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = Math.PI/2 + i * Math.PI/5;
+    const rr = i%2===0 ? r : r*0.45;
+    const px = x + Math.cos(a)*rr;
+    const py = y - Math.sin(a)*rr;
+    i===0 ? ctx.moveTo(px,py) : ctx.lineTo(px,py);
+  }
+  ctx.closePath();
+}
+
+// ── Seed generation ──────────────────────────────────────────────────────────
+function makeSeed(i) {
+  // Deterministic but varied per index
+  const rng = (n, a, b) => a + ((Math.sin(i*127.1 + n*311.7) * 43758.5453) % 1 + 1) % 1 * (b-a);
+  const sparks = Array.from({length:60}, (_,k) => rng(k*2+50, 0, 1));
+  const sparkR = Array.from({length:30}, (_,k) => rng(k+200, 0, 1));
+  const sparkA = Array.from({length:30}, (_,k) => rng(k+300, 0.1, 0.7));
+  return {
+    skin: SKIN_TONES[Math.floor(rng(1,0,SKIN_TONES.length))],
+    hairColor: HAIR_COLORS[Math.floor(rng(2,0,HAIR_COLORS.length))],
+    eyeColor: EYE_COLORS[Math.floor(rng(3,0,EYE_COLORS.length))],
+    lipColor: `hsl(${rng(4,300,360)},80%,60%)`,
+    glowColor: `hsl(${rng(5,200,320)},80%,65%)`,
+    glowH: rng(5,200,320),
+    bgIdx: i % BG_PALETTES.length,
+    hairWave: rng(6,-1,1),
+    sparks, sparkR, sparkA
+  };
+}
+
+// ── Main generation ──────────────────────────────────────────────────────────
+const canvases = [];
+
+function generateImage(i) {
+  const W = 500, H = 500;
+  const canvas = canvases[i];
+  const ctx = canvas.getContext('2d');
+
+  const seed = makeSeed(i);
+  const hat = HATS[i % HATS.length];
+  const glasses = GLASSES[i % GLASSES.length];
+
+  const { cx, cy, faceR, eyeY, eyeSpacing } = drawBaseFairy(ctx, W, H, seed);
+
+  // Hat sits above head
+  hat.draw(ctx, cx, cy - faceR * 0.92, faceR, seed);
+
+  // Glasses over eyes
+  glasses.draw(ctx, cx, eyeY, faceR);
+
+  // Subtle vignette
+  const vgn = ctx.createRadialGradient(W/2, H/2, W*0.35, W/2, H/2, W*0.75);
+  vgn.addColorStop(0, 'transparent');
+  vgn.addColorStop(1, 'rgba(0,0,0,0.45)');
+  ctx.fillStyle = vgn;
+  ctx.fillRect(0, 0, W, H);
+
+  // Watermark
+  ctx.fillStyle = 'rgba(255,255,255,0.18)';
+  ctx.font = `bold ${W*0.028}px Cinzel Decorative, serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('✨ Fairy PFP', W/2, H - W*0.035);
+}
+
+function buildGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  canvases.length = 0;
+
+  for (let i = 0; i < 10; i++) {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 500; canvas.height = 500;
+    canvases.push(canvas);
+
+    const badge = document.createElement('div');
+    badge.className = 'badge';
+    badge.textContent = `#${String(i+1).padStart(2,'0')}`;
+
+    const footer = document.createElement('div');
+    footer.className = 'card-footer';
+
+    const label = document.createElement('div');
+    label.className = 'card-label';
+    label.textContent = `${HATS[i%HATS.length].name} · ${GLASSES[i%GLASSES.length].name}`;
+
+    const btn = document.createElement('button');
+    btn.className = 'dl-btn';
+    btn.textContent = '⬇ Save';
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      downloadImage(i);
+      card.classList.add('sparkle-anim');
+      setTimeout(() => card.classList.remove('sparkle-anim'), 600);
+    };
+
+    footer.appendChild(label);
+    footer.appendChild(btn);
+    card.appendChild(canvas);
+    card.appendChild(badge);
+    card.appendChild(footer);
+    grid.appendChild(card);
+  }
+}
+
+function generateAll() {
+  buildGrid();
+  const overlay = document.getElementById('overlay');
+  overlay.style.display = 'flex';
+  setTimeout(() => {
+    for (let i = 0; i < 10; i++) generateImage(i);
+    overlay.style.display = 'none';
+  }, 80);
+}
+
+function downloadImage(i) {
+  const canvas = canvases[i];
+  const hat = HATS[i % HATS.length].name.toLowerCase().replace(/ /g,'-');
+  const glasses = GLASSES[i % GLASSES.length].name.toLowerCase().replace(/ /g,'-');
+  const link = document.createElement('a');
+  link.download = `fairy-pfp-${String(i+1).padStart(2,'0')}-${hat}-${glasses}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+function downloadAll() {
+  for (let i = 0; i < 10; i++) {
+    setTimeout(() => downloadImage(i), i * 150);
+  }
+}
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  generateAll();
+});
+</script>
+</body>
+</html>
